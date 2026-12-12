@@ -51,13 +51,30 @@ brew tap derian-cordoba/secure-keys
 brew install derian-cordoba/secure-keys/secure-keys
 ```
 
-- For example, to install `Secure Keys v1.1.3`:
+- Install a previous major version:
+
+| Formula | Version | Notes |
+|---|---|---|
+| `secure-keys` | latest (2.x) | Build-phase mode: `secure-keys source install --target YourApp` |
+| `secure-keys@1` | 1.2.0 | Last 1.x release, XCFramework-based |
+| `secure-keys@1.0` | 1.0.4 | |
 
 ```bash
-brew install derian-cordoba/secure-keys/secure-keys@1.1.3
+brew install derian-cordoba/secure-keys/secure-keys@1
 ```
 
-- Test your `secure-keys` installlation:
+The versioned formulae conflict with `secure-keys` because they all install the same `secure-keys` binary. Run `brew unlink secure-keys` before installing one of them.
+
+### Upgrading to 2.0
+
+```bash
+brew update
+brew upgrade derian-cordoba/secure-keys/secure-keys
+```
+
+secure-keys 2.0 adds build-phase mode and deprecates the XCFramework, which will be removed in 3.0. See the [changelog](https://github.com/derian-cordoba/secure-keys/blob/main/CHANGELOG.md) for the upgrade notes.
+
+- Test your `secure-keys` installation:
 
 ```bash
 secure-keys --help

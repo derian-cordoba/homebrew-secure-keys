@@ -1,4 +1,4 @@
-class SecureKeys < Formula
+class SecureKeysAT10 < Formula
   desc 'Secure Keys is a simple tool to manage your secret keys in your iOS project'.freeze
   version '1.0.4'
   homepage 'https://github.com/derian-cordoba/secure-keys'.freeze
@@ -8,6 +8,8 @@ class SecureKeys < Formula
 
   depends_on 'ruby@3.3'
   depends_on macos: :sonoma
+
+  conflicts_with 'secure-keys', 'secure-keys@1', because: 'both install a `secure-keys` binary'
 
   def install
     ENV['GEM_HOME'] = libexec

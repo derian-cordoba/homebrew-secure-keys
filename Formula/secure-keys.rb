@@ -1,13 +1,15 @@
 class SecureKeys < Formula
   desc 'Secure Keys is a simple tool to manage your secret keys in your iOS project'.freeze
   homepage 'https://github.com/derian-cordoba/secure-keys'.freeze
-  url 'https://github.com/derian-cordoba/secure-keys/archive/refs/tags/v1.1.6.tar.gz'.freeze
-  sha256 '08e737c959e83b96eeecde99c7ed24c29c384041079693e4523b6349b2b3768b'.freeze
+  url 'https://github.com/derian-cordoba/secure-keys/archive/refs/tags/v1.2.0.tar.gz'.freeze
+  sha256 '560176a558a8b0325969109d969a06149f9a6134f8d3fcf17eb708ebbcd2706e'.freeze
   license 'MIT'.freeze
   head 'https://github.com/derian-cordoba/secure-keys'.freeze, branch: 'main'.freeze
 
   depends_on 'ruby@3.3'
   depends_on macos: :sonoma
+
+  conflicts_with 'secure-keys@1', 'secure-keys@1.0', because: 'both install a `secure-keys` binary'
 
   def install
     ENV['GEM_HOME'] = libexec
@@ -25,8 +27,7 @@ class SecureKeys < Formula
   test do
     system 'which', 'secure-keys'
     system 'secure-keys', '--help'
-    system 'secure-keys', '--version'
-    system 'secure-keys', '--xcframework', '--help'
+    system 'secure-keys', 'validate', '--help'
 
     assert_match "secure-keys version: v#{version}", shell_output("#{bin}/secure-keys --version")
   end
