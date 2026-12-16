@@ -1,8 +1,8 @@
 class SecureKeys < Formula
   desc 'Secure Keys is a simple tool to manage your secret keys in your iOS project'.freeze
   homepage 'https://github.com/derian-cordoba/secure-keys'.freeze
-  url 'https://github.com/derian-cordoba/secure-keys/archive/refs/tags/v2.1.0.tar.gz'.freeze
-  sha256 'd82ccb7a1bed6494ffd00261982382c313d60f1c6512650777913d6acc1ee1a6'.freeze
+  url 'https://github.com/derian-cordoba/secure-keys/archive/refs/tags/v3.0.0.tar.gz'.freeze
+  sha256 '0a6a449ab4fbb88bdb00113a4c9ccd40d49bcb1c7e7639c1cf9a776e31b2291c'.freeze
   license 'MIT'.freeze
   head 'https://github.com/derian-cordoba/secure-keys'.freeze, branch: 'main'.freeze
 
